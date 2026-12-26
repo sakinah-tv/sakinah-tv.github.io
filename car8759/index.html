@@ -5,70 +5,289 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>سكينة للسيارة · Sakinah Car</title>
+<meta name="theme-color" content="#0e0e24">
+<title>سكينة للسيارة · شاشة رئيسية لشاشات السيارات بنظام أندرويد</title>
+<meta name="description" content="شاشة رئيسية هادئة لشاشات السيارات بنظام أندرويد: مواقيت الصلاة والقبلة حيث تكون السيارة، والخريطة والاتجاهات، والقرآن والأذكار. مجانية وبلا إعلانات.">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سكينة للسيارة · شاشة رئيسية لشاشات السيارات بنظام أندرويد">
+<meta property="og:description" content="شاشة رئيسية هادئة لشاشات السيارات بنظام أندرويد: مواقيت الصلاة والقبلة حيث تكون السيارة، والخريطة والاتجاهات، والقرآن والأذكار. مجانية وبلا إعلانات.">
+<meta property="og:url" content="https://sakinah-tv.github.io/car8759/">
+<meta property="og:image" content="https://sakinah-tv.github.io/car8759/share-ar.jpg">
 <style>
-/* Car units have old browsers: nothing here is newer than 2017. */
-@font-face{font-family:Alexandria;src:url(alexandria_regular.ttf);font-weight:400}
-@font-face{font-family:Alexandria;src:url(alexandria_semibold.ttf);font-weight:600}
-*{box-sizing:border-box}
-body{margin:0;color:#f6efe2;font:18px/1.6 Alexandria,sans-serif;background:#12132b linear-gradient(#12132b,#2c2350 55%,#6b3f5e) no-repeat;min-height:100vh}
-main{max-width:1200px;margin:0 auto;padding:28px 20px 40px}
-.top{display:grid;grid-template-columns:1fr;grid-gap:28px;align-items:center}
-h1{font-size:40px;line-height:1.2;margin:0;font-weight:600}
-h1 span{display:block;font-size:26px;font-weight:400;color:#8fe3dc}
-p{margin:12px 0}
-.quiet{color:#cfc6dc}
-img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,.22)}
-.get{display:block;margin:22px 0 12px;padding:18px 24px;border-radius:40px;background:#eef5fb;color:#101326;text-align:center;text-decoration:none;font-size:24px;font-weight:600;line-height:1.4}
-.get:focus{outline:4px solid #8fe3dc;outline-offset:3px}
-.get:active{background:#cfe0ee}
-.get small{display:block;font-size:16px;font-weight:400}
-.how{display:grid;grid-template-columns:1fr;grid-gap:18px;margin-top:30px}
-section{min-width:0;padding:20px 24px;border-radius:20px;background:rgba(16,19,38,.72);border:1px solid rgba(255,255,255,.16)}
-h2{margin:0 0 8px;font-size:22px;font-weight:600;color:#8fe3dc}
-ol{margin:0;padding:0 24px}
-li{margin:8px 0}
-@media(min-width:820px){
- .top{grid-template-columns:5fr 7fr}
- .how{grid-template-columns:1fr 1fr}
+@font-face { font-family: Alexandria; font-weight: 400; font-display: swap; src: url(./fonts/alexandria_regular.ttf); }
+@font-face { font-family: Alexandria; font-weight: 600; font-display: swap; src: url(./fonts/alexandria_semibold.ttf); }
+@font-face { font-family: Amiri; font-weight: 700; font-display: swap; src: url(./fonts/amiri_bold.ttf); }
+@font-face { font-family: Marcellus; font-weight: 400; font-display: swap; src: url(./fonts/marcellus_regular.ttf); }
+:root {
+  --night: #12132b; --raised: #282a52; --accent: #8fe3d6; --accent-light: #c4f5ec; --text: #efe7d6; --quiet: #a9abc9; --line: rgba(239, 231, 214, 0.25);
+  --pane: rgba(23, 24, 51, 0.7); --edge: inset 0 0 0 1px rgba(239, 231, 214, 0.25); --corner: 28px; --sun: #ffcf9a;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; scroll-behavior: smooth; background: #0e0e24; }
+body {
+  margin: 0; color: var(--text); font: 400 17px/1.7 Alexandria, system-ui, sans-serif; -webkit-text-size-adjust: 100%;
+  background: #1a1c44 linear-gradient(180deg, #0e0e24 0, #1a1c44 1100px, #17264b 60%, #1c3a56 100%);
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; padding: 0; border: 0; }
+h1, h2, h3, p, ol, ul, figure, fieldset { margin: 0; padding: 0; border: 0; }
+h1, h2, h3, .brand { font-family: Marcellus, serif; font-weight: 400; line-height: 1.25; text-wrap: balance; }
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) .brand { font-family: Amiri, serif; font-weight: 700; }
+a { color: var(--accent-light); text-underline-offset: 4px; }
+:focus { outline: 3px solid var(--accent); outline-offset: 3px; }
+:focus:not(:focus-visible) { outline: 0; }
+.bar, main, footer { width: calc(100% - 40px); max-width: 1120px; margin: 0 auto; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+.brand { display: flex; align-items: center; white-space: nowrap; font-size: 24px; color: inherit; text-decoration: none; }
+.brand img { border-radius: 10px; margin-left: 12px; }
+.other { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 24px; background: var(--pane); box-shadow: var(--edge); color: var(--text); font-size: 16px; font-family: Alexandria, sans-serif; text-decoration: none; }
+.other svg { flex: none; color: var(--accent); margin: 0 5px; }
+
+.hero { text-align: center; padding-top: 4px; }
+h1 { font-size: 48px; }
+:lang(ar) h1 { line-height: 1.45; }
+.lead { max-width: 800px; margin: 8px auto 0; font-size: 19px; text-wrap: balance; }
+.go { display: flex; flex-wrap: wrap; justify-content: center; margin: 18px -6px 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; margin: 6px; padding: 10px 28px; border-radius: 28px; border: 0;
+  background: var(--accent); color: var(--night); font: 600 17px/1.4 Alexandria, sans-serif; text-align: center; text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--accent-light); }
+.btn.quiet { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn.quiet:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.btn small { font-size: 15px; font-weight: 400; margin-right: 10px; white-space: nowrap; }
+.facts { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; margin: 14px auto 28px; font-size: 15px; color: var(--quiet); }
+.facts > * { margin: 0 9px; }
+.facts b { color: var(--text); font-weight: 600; white-space: nowrap; }
+.facts a { padding: 10px 0; }
+.trial { padding: 3px 14px; border-radius: 16px; background: rgba(255, 207, 154, 0.14); color: var(--sun); white-space: nowrap; }
+
+.screen { position: relative; height: 0; padding-top: 56.25%; border-radius: 12px; overflow: hidden; background: #05050f; box-shadow: 0 0 0 6px #05050f, 0 0 0 7px rgba(239, 231, 214, 0.16); }
+.screen img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; }
+.moments { min-width: 0; }
+.moments .screen img { opacity: 0; transition: opacity 0.4s; }
+#m0:checked ~ .screen .s0, #m1:checked ~ .screen .s1, #m2:checked ~ .screen .s2, #m3:checked ~ .screen .s3 { opacity: 1; }
+.pick { display: inline-flex; margin-top: 24px; padding: 5px; border-radius: 30px; background: var(--pane); box-shadow: var(--edge); }
+.pick label { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0 2px; padding: 6px 22px; border-radius: 24px; cursor: pointer; color: var(--quiet); font-size: 16px; line-height: 1.3; text-align: center; }
+.pick label:hover { color: var(--text); }
+#m0:checked ~ .pick [for=m0], #m1:checked ~ .pick [for=m1], #m2:checked ~ .pick [for=m2], #m3:checked ~ .pick [for=m3] { background: var(--text); color: var(--night); }
+.moments input:focus ~ .pick { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+main > section + section { margin-top: 104px; }
+h2 { font-size: 44px; margin-bottom: 26px; }
+h3 { font-size: 28px; }
+.under { max-width: 720px; margin: -12px 0 30px; font-size: 19px; color: var(--quiet); }
+.pane, .answer, .way, .card { border-radius: var(--corner); background: var(--pane); box-shadow: var(--edge); }
+
+.answers { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 24px; }
+.answer { padding: 28px; }
+.answer.yes, .way.first { box-shadow: inset 0 0 0 1.5px rgba(143, 227, 214, 0.6); }
+.answer h3 { display: flex; align-items: center; font-size: 25px; }
+.answer h3 svg { flex: none; margin-left: 12px; padding: 6px; border-radius: 50%; background: var(--accent); color: var(--night); }
+.answer.check h3 svg { background: var(--sun); }
+.answer.no h3 svg { background: var(--quiet); }
+.answer p { margin-top: 12px; color: var(--quiet); font-size: 16px; }
+.answer .fix { margin-top: 16px; color: var(--text); }
+.answer ul { list-style: none; display: flex; flex-wrap: wrap; margin: 14px -4px 0; }
+.answer li { margin: 4px; padding: 6px 14px; border-radius: 18px; background: var(--raised); font-size: 15px; line-height: 1.5; }
+.look { display: grid; grid-template-columns: 2fr 1fr; align-items: center; grid-gap: 24px 48px; margin-top: 24px; padding: 28px; }
+.look h3 { font-size: 25px; }
+.unsure .btn { display: flex; width: 100%; margin: 12px 0 0; }
+
+.steps { list-style: none; counter-reset: n; margin: 22px 0 0; }
+.steps li { counter-increment: n; position: relative; padding-right: 48px; }
+.steps li + li { margin-top: 16px; }
+.steps li::before { content: counter(n); position: absolute; right: 0; top: -1px; width: 32px; height: 32px; border-radius: 50%; line-height: 32px; text-align: center; background: var(--accent); color: var(--night); font-weight: 600; font-size: 15px; }
+.ways { display: grid; grid-template-columns: 1.15fr 1fr; grid-gap: 24px; }
+.way { display: flex; flex-direction: column; align-items: flex-start; padding: 32px; }
+.way .btn { margin: 28px 0 0; }
+.tag { color: var(--accent); font-weight: 600; font-size: 15px; }
+.need, .note { color: var(--quiet); }
+.note { margin-top: 22px; font-size: 15px; }
+.address { display: block; margin-top: 8px; padding: 12px 16px; border-radius: 14px; background: var(--raised); color: var(--accent-light); font-size: 21px; font-weight: 600; line-height: 1.4; text-align: left; }
+.fine { max-width: 800px; margin: 20px auto 0; color: var(--quiet); font-size: 15px; text-align: center; }
+.new { margin-top: 24px; padding: 0 32px; }
+.new b { color: var(--accent-light); font-weight: 600; margin-right: 6px; }
+.new ul { padding: 0; padding-right: 20px; padding-bottom: 22px; color: var(--quiet); font-size: 16px; }
+.new li + li { margin-top: 6px; }
+summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 14px 0; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 20px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+
+.three { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 32px; }
+.shots { display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 48px 36px; }
+figcaption { margin-top: 20px; color: var(--quiet); }
+figcaption b { display: block; font-weight: 600; font-size: 19px; color: var(--text); }
+.demo { margin-top: 36px; font-size: 15px; color: var(--quiet); }
+
+.support { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 56px; border-radius: var(--corner); overflow: hidden; background: linear-gradient(180deg, #251f4a, #5e3a50); box-shadow: var(--edge); }
+.support > div { align-self: center; padding: 48px 0; }
+.support .tag, .support .pray { color: var(--sun); }
+.support h2 { margin: 4px 0 12px; font-size: 38px; }
+:lang(ar) .support h2 { line-height: 1.4; }
+.support h2 + p { max-width: 560px; font-size: 18px; }
+.support .go { justify-content: flex-start; }
+.support .pray { margin-top: 18px; max-width: 560px; font-weight: 600; }
+.support .small { margin-top: 6px; font-size: 15px; color: #ffc4aa; }
+.btn.warm { background: var(--sun); }
+.btn.warm:hover { background: var(--text); }
+.support svg { flex: none; width: 240px; margin-top: 32px; margin-right: 40px; display: block; }
+.moon, .cup { fill: var(--text); } .land { fill: #14132e; opacity: 0.75; }
+.frame, .steam, .handle, .sill { fill: none; stroke: var(--sun); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.steam { stroke: var(--text); stroke-width: 1.2; opacity: 0.8; } .handle { stroke: var(--text); stroke-width: 1.8; } .sill { stroke-width: 1.6; }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 24px; }
+.card { padding: 28px 30px; }
+.card h3 { font-size: 24px; color: var(--accent-light); margin-bottom: 10px; }
+.card p { color: var(--quiet); font-size: 16px; }
+.specs { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 20px 28px; margin: 24px 0 0; padding: 24px 30px; }
+.specs dt { font-size: 14px; font-weight: 600; color: var(--accent); }
+.specs dd { margin: 4px 0 0; font-size: 15px; }
+
+.asks { display: grid; grid-template-columns: 1fr 2fr; grid-template-rows: auto 1fr; grid-gap: 0 32px; }
+.asks > div:nth-of-type(1) { grid-column: 2; grid-row: 1 / 3; }
+.asks details { border-bottom: 1px solid var(--line); }
+.asks summary { font-weight: 600; font-size: 18px; }
+.asks summary:hover { color: var(--accent-light); }
+.asks details p { padding: 0 0 22px; color: var(--quiet); max-width: 640px; }
+.help { align-self: start; padding: 24px; }
+.help p { margin: 6px 0 0; color: var(--quiet); }
+.help .btn { margin: 18px 0 0; }
+
+footer { margin-top: 104px; padding: 22px 0 40px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 15px; }
+footer p { display: flex; flex-wrap: wrap; align-items: center; }
+footer p > * { margin-left: 28px; padding: 9px 0; }
+footer .credit { font-size: 14px; line-height: 1.9; display: block; }
+footer .credit > * { margin: 0; padding: 0; }
+
+@media (max-width: 1100px) { h1 { font-size: 42px; } .lead { font-size: 18px; } main > section + section { margin-top: 84px; } h2 { font-size: 38px; } }
+@media (max-width: 820px) {
+  .answers, .look, .ways, .cards, .asks, .three { grid-template-columns: 1fr; }
+  .answers { grid-gap: 16px; }
+  .answer, .way, .look { padding: 24px; }
+  .asks { grid-template-rows: none; }
+  .asks > div:nth-of-type(1) { grid-column: auto; grid-row: auto; }
+  .asks h2 { margin-bottom: 8px; }
+  .help { margin-top: 24px; }
+  .new { padding: 0 24px; }
+  .specs { grid-template-columns: 1fr 1fr; padding: 24px; }
+  .shots, .three { display: flex; margin: 0 -20px; padding: 8px 20px 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; scroll-padding: 0 20px; }
+  .shots figure, .three figure { flex: 0 0 84%; max-width: 440px; margin-left: 24px; scroll-snap-align: start; }
+  .demo { margin-top: 16px; }
+  .support { flex-direction: column-reverse; align-items: stretch; padding: 0 24px; }
+  .support > div { align-self: stretch; padding: 20px 0 28px; }
+  .support svg { width: 150px; margin: 28px 0 0; }
+  .brand { font-size: 20px; }
+  .bar { padding: 14px 0; }
+}
+@media (max-width: 560px) {
+  h1 { font-size: 40px; } h2 { font-size: 32px; margin-bottom: 20px; } h3 { font-size: 25px; }
+  .hero .btn, .support .btn, .way .btn { width: 100%; }
+  .hero .go { margin: 18px 0 0; } .hero .btn { margin: 6px 0; }
+  .pick { display: flex; } .pick label { flex: 1 1 0; padding: 6px; font-size: 14px; }
+  .address { padding: 10px 12px; font-size: 14px; white-space: nowrap; }
+  .btn small { display: block; margin: 0; } .btn { flex-direction: column; }
+  .steps .address { margin-right: -48px; }
 }
 </style>
 </head>
 <body>
+<header class="bar">
+<a class="brand" href="./index.html"><img src="./icon.svg" alt="" width="40" height="40"><span>سكينة للسيارة</span></a>
+<a class="other" href="./en/index.html" lang="en" dir="ltr"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>English</a>
+</header>
 <main>
- <div class="top">
-  <div>
-   <h1>سكينة للسيارة <span lang="en" dir="ltr">Sakinah Car</span></h1>
-   <p>شاشة رئيسية لشاشات السيارات بنظام أندرويد: مواقيت الصلاة والقبلة حيث تكون السيارة، والقرآن والإذاعة، والمساجد القريبة، والرحلات والموسيقى.</p>
-   <p class="quiet" lang="en" dir="ltr">A home screen for Android car units: prayer times and Qibla where the car is, the Quran and the radio, mosques nearby, trips and music.</p>
-   <a class="get" href="https://github.com/sakinah-tv/sakinah-tv.github.io/releases/download/car-0.11.0/sakinah-car.apk">تنزيل · Download<small dir="ltr">0.11.0 · 33 MB · Android 8+</small></a>
-   <p class="quiet">نسخة تجريبية جديدها محطات الوقود الأوفر، بالأسعار الرسمية في فرنسا وإيطاليا والبرتغال وسلوفينيا والمكسيك، والأقرب في غيرها. وبيانات المحرك عبر وصلة بلوتوث (ELM327) لم تُجرَّب بعد في سيارة. واتجاهات سكينة لا تعرف الزحام ولا الطرق المغلقة، ويمكنك اختيار خرائط جوجل أو Waze بدلًا منها.</p>
-   <p class="quiet" lang="en" dir="ltr">A test version. New: the gas stations that cost least, with official prices in France, Italy, Portugal, Slovenia and Mexico, and the nearest ones elsewhere. Engine data through a Bluetooth adapter (ELM327) hasn't been tried in a car yet. Sakinah's directions don't know about traffic or closed roads. You can choose Google Maps or Waze instead.</p>
-  </div>
-  <img src="home-ar.jpg" width="1280" height="720" alt="الشاشة الرئيسية أثناء القيادة: الطريق والمنعطف التالي، والصلاة القادمة، والقرآن والإذاعة">
- </div>
- <div class="how">
-  <section>
-   <h2>والسيارة متوقفة</h2>
-   <ol>
-    <li>نزّل الملف وافتحه. إذا سأل الجهاز، فاسمح للمتصفح بتثبيت التطبيقات.</li>
-    <li>افتح «سكينة للسيارة» واسمح بالموقع.</li>
-    <li>تسألك سكينة مرة واحدة: هل تكون هي الشاشة الرئيسية؟ وافق إذا أردتها أول ما يظهر.</li>
-   </ol>
-   <p class="quiet">ومن الإصدار 0.3.0 تُحدَّث سكينة من داخلها: الإعدادات ← المزيد ← تحديث التطبيق.</p>
-   <p class="quiet">للعودة إلى شاشتك السابقة: الإعدادات ← زر الشاشة الرئيسية داخل التطبيق، أو احذف التطبيق.</p>
-  </section>
-  <section lang="en" dir="ltr">
-   <h2>While parked</h2>
-   <ol>
-    <li>Download the file and open it. If the unit asks, let the browser install apps.</li>
-    <li>Open Sakinah Car and allow the location.</li>
-    <li>It asks once whether it may be your home screen. Say yes if you want it to be the first thing you see.</li>
-   </ol>
-   <p class="quiet">From 0.3.0 on it updates itself: Settings, More, App update.</p>
-   <p class="quiet">To go back to your old home screen: Settings, then Home button, inside the app. Or uninstall it.</p>
-  </section>
- </div>
+<section class="hero">
+<h1>سكينة للسيارة</h1>
+<p class="lead">شاشة رئيسية هادئة لشاشة سيارتك، يدور يومها حول الصلاة: المواقيت والقبلة تتبعان السيارة، ومعهما الخريطة والاتجاهات والقرآن والأذكار. مجانية، بلا إعلانات ولا حساب.</p>
+<div class="go"><a class="btn" href="https://github.com/sakinah-tv/sakinah-tv.github.io/releases/download/car-0.12.0/sakinah-car.apk">نزّل ملف السيارة <small dir="ltr">0.12.0 · 33 MB</small></a><a class="btn quiet" href="#install">طريقة التثبيت</a><button class="btn quiet" type="button" data-share="" data-url="https://sakinah-tv.github.io/car8759/" data-copied="نُسخ الرابط">شارك الصفحة</button></div>
+<p class="facts"><span class="trial">نسخة تجريبية</span><span>شاشات سيارات بنظام <b>أندرويد 8</b> أو أحدث</span><a href="#fit">هل تعمل في سيارتي؟</a></p>
+<fieldset class="moments"><legend class="sr">الشاشة في أوقاتها</legend>
+<input class="sr" type="radio" name="moment" id="m0"><input class="sr" type="radio" name="moment" id="m1" checked><input class="sr" type="radio" name="moment" id="m2"><input class="sr" type="radio" name="moment" id="m3">
+<div class="screen"><img class="s0" src="./pictures/parked-ar.webp" alt="سكينة للسيارة: متوقفة" width="1280" height="720" loading=lazy><img class="s1" src="./pictures/driving-ar.webp" alt="سكينة للسيارة: أثناء القيادة" width="1280" height="720"><img class="s2" src="./pictures/prayer-ar.webp" alt="سكينة للسيارة: حان وقت الصلاة" width="1280" height="720" loading=lazy><img class="s3" src="./pictures/night-ar.webp" alt="سكينة للسيارة: الليل" width="1280" height="720" loading=lazy></div>
+<div class="pick"><label for="m0">متوقفة</label><label for="m1">أثناء القيادة</label><label for="m2">حان وقت الصلاة</label><label for="m3">الليل</label></div>
+</fieldset>
+</section>
+
+<section id="fit">
+<h2>هل تعمل في سيارتك؟</h2>
+<p class="under">المهم هو نظام الشاشة، لا نوع السيارة.</p>
+<div class="answers"><article class="answer yes"><h3><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>نعم، تعمل</h3><p>الشاشات التي تعمل هي نفسها بنظام أندرويد 8 أو أحدث، كالتي تُركَّب مكان مسجّل السيارة.</p><ul><li><bdi>شاشات أندرويد للسيارات</bdi></li><li><bdi>أجهزة أندرويد اللوحية المزوّدة بـ GPS</bdi></li><li><bdi>مع متجر Google Play أو بدونه</bdi></li></ul></article><article class="answer check"><h3><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9.2a3 3 0 1 1 4.4 2.7c-1 .5-1.4 1.1-1.4 2.1M12 17.6v.1"/></svg>تحقّق أولًا</h3><p>الأجهزة الصغيرة التي توصل بمنفذ CarPlay تصلح إن كانت بنظام أندرويد كامل وفيها GPS، ولم نجرّبها بعد. والتطبيق مصمم للشاشات العريضة، لا الطولية.</p><ul><li><bdi>أجهزة أندرويد لمنفذ CarPlay</bdi></li><li><bdi>الشاشات الطولية</bdi></li><li><bdi>شاشات بلا هوائي GPS</bdi></li></ul></article><article class="answer no"><h3><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/></svg>لا تعمل</h3><p>Android Auto وCarPlay يعرضان تطبيقات هاتفك فقط، وأنظمة شركات السيارات لا تقبل تطبيقًا كهذا.</p><ul><li><bdi>Android Auto</bdi></li><li><bdi>Apple CarPlay</bdi></li><li><bdi>نظام الشركة المصنّعة</bdi></li><li><bdi>سيارات بنظام Google مدمج</bdi></li></ul><p class=fix>سيارتك من هذه؟ جهاز لوحي بنظام أندرويد 8 أو أحدث وفيه GPS، على حامل ثابت، يؤدي الغرض.</p></article></div>
+<div class="look pane"><div><h3>كيف تعرف نظام شاشتك؟</h3><ol class="steps"><li>افتح إعدادات الشاشة، ثم «حول الجهاز» أو «معلومات النظام». قد تختلف الأسماء قليلًا.</li><li>ابحث عن إصدار أندرويد: إن كان 8 أو أحدث فهو مناسب.</li><li>افتح تطبيق الخرائط في الشاشة: إن عرف مكان السيارة فالـ GPS يعمل.</li></ol></div>
+<div class="unsure"><p>لست متأكدًا؟ أرسل لنا صورة صفحة «حول الجهاز» من شاشتك.</p><a class="btn" href="https://wa.me/GedoAM">أرسل الصورة على واتساب</a><button class="btn quiet" type="button" data-share="fit" data-url="https://sakinah-tv.github.io/car8759/" data-copied="نُسخ الرابط">شارك هذه القائمة</button></div></div>
+<p class="fine">هذه نسخة تجريبية، جُرّبت حتى الآن في سيارة واحدة بشاشة أندرويد 13. قد يختلف بعضها في شاشتك، ويسعدنا أن تخبرنا.</p>
+</section>
+
+<section id="install">
+<h2>التثبيت</h2>
+<div class="ways">
+<article class="way first"><p class="tag">الأسهل</p><h3>من شاشة السيارة نفسها</h3><p class="need">السيارة متوقفة، والشاشة متصلة بالإنترنت. تكفي نقطة اتصال من هاتفك.</p>
+<ol class="steps"><li>افتح المتصفح في شاشة السيارة واكتب هذا العنوان:<span class="address" dir="ltr">sakinah-tv.github.io<wbr>/car8759</span></li><li>اضغط زر التنزيل، ثم افتح الملف. في المرة الأولى يسألك أندرويد عن السماح للمتصفح بتثبيت التطبيقات، فاسمح به.</li><li>افتح «سكينة للسيارة» واتبع صفحاتها الثلاث القصيرة.</li></ol><a class="btn" href="https://github.com/sakinah-tv/sakinah-tv.github.io/releases/download/car-0.12.0/sakinah-car.apk">نزّل ملف السيارة <small dir="ltr">0.12.0 · 33 MB</small></a></article>
+<article class="way"><p class="tag">لا إنترنت في السيارة</p><h3>بذاكرة USB</h3><p class="need">هاتف أو حاسوب، وذاكرة USB.</p>
+<ol class="steps"><li>نزّل الملف نفسه على الهاتف أو الحاسوب، وانسخه إلى ذاكرة USB.</li><li>صِل الذاكرة بشاشة السيارة، وافتح تطبيق الملفات فيها، ثم افتح الملف <bdi dir="ltr">sakinah-car.apk</bdi> واسمح بالتثبيت.</li><li>افتح «سكينة للسيارة» واتبع صفحاتها الثلاث القصيرة.</li></ol><p class="note">المواقيت والقبلة والأذان والأذكار تعمل دون إنترنت. أما الخريطة والطقس والتلاوات والتحديثات فتحتاج إليه من حين إلى آخر.</p></article>
+</div>
+<p class="fine">التطبيق مستقل وغير متاح على Google Play. ثبّته والسيارة متوقفة. ويمكنك العودة إلى شاشتك السابقة في أي وقت.</p>
+<details class="new pane"><summary><span>الجديد في الإصدار<b dir="ltr">0.12.0</b></span></summary><ul><li>بداية أقصر: ثلاث صفحات، ويمكنك تخطي أي منها.</li><li>إن تعطّل الموقع فملاحظة هادئة تقول السبب، وزر واحد يساعدك على إصلاحه.</li><li>«هل كل شيء جاهز؟» في الإعدادات: ما يعمل، وما بقي، وما أوقفته أنت.</li><li>لا تظهر مواقيت ولا قبلة حتى يُعرف مكانك أو مدينتك.</li></ul></details>
+</section>
+
+<section>
+<h2>ماذا تسألك أول مرة؟</h2>
+<p class="under">ثلاث صفحات قصيرة، ويمكنك تخطي أي منها. لا تعود الأسئلة وحدها بعد ذلك.</p>
+<div class="three"><figure><div class="screen"><img src="./pictures/first1-ar.webp" alt="سكينة للسيارة: اللغة" width="1280" height="720" loading=lazy></div><figcaption><b>اللغة</b>العربية أو الإنجليزية.</figcaption></figure><figure><div class="screen"><img src="./pictures/first2-ar.webp" alt="سكينة للسيارة: الموقع" width="1280" height="720" loading=lazy></div><figcaption><b>الموقع</b>لتتبع المواقيت والقبلة سيارتك. اسمح بالموقع الدقيق، أو اختر مدينة بدلًا منه.</figcaption></figure><figure><div class="screen"><img src="./pictures/first3-ar.webp" alt="سكينة للسيارة: الشاشة الرئيسية" width="1280" height="720" loading=lazy></div><figcaption><b>الشاشة الرئيسية</b>لتكون سكينة أول ما يظهر. وإن اخترت «ليس الآن» بقيت شاشتك كما هي، وفتحت سكينة كأي تطبيق.</figcaption></figure></div>
+</section>
+
+<section>
+<h2>ما الذي ستراه</h2>
+<div class="shots"><figure><div class="screen"><img src="./pictures/way-ar.webp" alt="سكينة للسيارة: اتجاهات من سكينة نفسها" width="1280" height="720" loading=lazy></div><figcaption><b>اتجاهات من سكينة نفسها</b>تجد الطريق على الجهاز دون إنترنت بعد تنزيل طرق منطقتك، ولا يُرسل إلى أحد أين تذهب. ومعها المنعطف التالي، والصلاة التي تأتي في الطريق. لا تعرف الزحام، ولك أن تختار خرائط Google أو Waze بدلًا منها.</figcaption></figure><figure><div class="screen"><img src="./pictures/limit-ar.webp" alt="سكينة للسيارة: حدود السرعة" width="1280" height="720" loading=lazy></div><figcaption><b>حدود السرعة</b>حد الطريق فوق سرعتك، حيث تعرفه الخريطة. وإن لم يكن مؤكدًا لم يظهر شيء.</figcaption></figure><figure><div class="screen"><img src="./pictures/mosques-ar.webp" alt="سكينة للسيارة: المساجد القريبة" width="1280" height="720" loading=lazy></div><figcaption><b>المساجد القريبة</b>أقرب المساجد وجهة كل منها. وعند دخول الوقت وأنت تقود، زر واحد: ابحث عن مسجد.</figcaption></figure><figure><div class="screen"><img src="./pictures/today-ar.webp" alt="سكينة للسيارة: مواقيت اليوم والقبلة" width="1280" height="720" loading=lazy></div><figcaption><b>مواقيت اليوم والقبلة</b>تُحسب على الجهاز لمكان السيارة نفسه، والقبلة نسبة إلى اتجاه السيارة، بلا بوصلة.</figcaption></figure><figure><div class="screen"><img src="./pictures/quran-ar.webp" alt="سكينة للسيارة: القرآن والإذاعة" width="1280" height="720" loading=lazy></div><figcaption><b>القرآن والإذاعة</b>114 سورة بأصوات 13 قارئًا، و7 إذاعات قرآن. مع تكرار السورة ومؤقت للإيقاف، ويمكن أن تبدأ مع تشغيل السيارة.</figcaption></figure><figure><div class="screen"><img src="./pictures/keep-ar.webp" alt="سكينة للسيارة: سور دون إنترنت" width="1280" height="720" loading=lazy></div><figcaption><b>سور دون إنترنت</b>اضغط على السورة مرة واحدة فتبقى على الجهاز، وتسمعها حيث لا توجد شبكة.</figcaption></figure><figure><div class="screen"><img src="./pictures/adhkar-ar.webp" alt="سكينة للسيارة: أذكار الصباح والمساء والسفر" width="1280" height="720" loading=lazy></div><figcaption><b>أذكار الصباح والمساء والسفر</b>أذكار الصباح والمساء مسموعة بصوت قارئ، في نسخة مختصرة أو كاملة، ومع كل ذكر مصدره.</figcaption></figure><figure><div class="screen"><img src="./pictures/fuel-ar.webp" alt="سكينة للسيارة: الوقود الأوفر" width="1280" height="720" loading=lazy></div><figcaption><b>الوقود الأوفر</b>ما تكلفه التعبئة فعلًا مع الطريق إلى المحطة، بالأسعار الرسمية في فرنسا وإيطاليا والبرتغال وسلوفينيا والمكسيك. وفي غيرها الأقرب إلى طريقك.</figcaption></figure><figure><div class="screen"><img src="./pictures/near-ar.webp" alt="سكينة للسيارة: ما تحتاجه في الطريق" width="1280" height="720" loading=lazy></div><figcaption><b>ما تحتاجه في الطريق</b>وقود وموقف ومطعم وصيدلية وغيرها، بلمسة واحدة على الخريطة.</figcaption></figure><figure><div class="screen"><img src="./pictures/trips-ar.webp" alt="سكينة للسيارة: رحلاتك" width="1280" height="720" loading=lazy></div><figcaption><b>رحلاتك</b>المسافة والوقت لليوم والأسبوع. لا يُحفظ أبدًا أين كنت.</figcaption></figure><figure><div class="screen"><img src="./pictures/engine-ar.webp" alt="سكينة للسيارة: بيانات المحرك" width="1280" height="720" loading=lazy></div><figcaption><b>بيانات المحرك</b>الحرارة والشحن والوقود وأكواد الأعطال، بوصلة بلوتوث من نوع ELM327. قراءة فقط. لم تُجرَّب بعد مع وصلة حقيقية.</figcaption></figure><figure><div class="screen"><img src="./pictures/ramadan-ar.webp" alt="سكينة للسيارة: رمضان والعيدان" width="1280" height="720" loading=lazy></div><figcaption><b>رمضان والعيدان</b>تتزيّن الشاشة في ليالي رمضان والعيدين، بلا شيء يتحرك أمام السائق.</figcaption></figure></div>
+<p class="demo">الصور من التطبيق نفسه. البلدة ومساجدها ومحطاتها وأسعارها للمثال فقط.</p>
+</section>
+
+<section class="support">
+<div><p class="tag">دعم المشروع</p><h2>صُنعت لطريقك، ومجانية للجميع</h2><p>سكينة للسيارة مجانية وبلا إعلانات. إن نفعتك في طريقك، ففنجان قهوة يشكر من يطوّرها ويعينه على الاستمرار.</p>
+<div class="go"><a class="btn warm" href="https://ko-fi.com/gedoosman">ادعُني إلى فنجان قهوة</a><button class="btn quiet" type="button" data-share="" data-url="https://sakinah-tv.github.io/car8759/" data-copied="نُسخ الرابط">أو شاركها مع من تحب</button></div>
+<p class="pray">وإن لم يتيسّر لك، فدعوة صادقة للمطوّرين بظهر الغيب أغلى هدية.</p><p class="small">عبر Ko-fi. كل المزايا مجانية، دعمت أم لم تدعم.</p></div>
+<svg viewBox="30 22 48 59.2" aria-hidden="true"><defs><linearGradient id="dusk" x1="0" x2="0" y1="24" y2="81" gradientUnits="userSpaceOnUse">
+<stop stop-color="#101638"/><stop stop-color="#3b3566" offset=".42"/><stop stop-color="#8c4f6c" offset=".74"/><stop stop-color="#e08a62" offset="1"/></linearGradient>
+<clipPath id="arch"><path d="M33 81 33 51A4.84 4.84 0 0 1 34.27 42.45 4.68 4.68 0 0 1 37.91 34.93 4.42 4.42 0 0 1 43.5 29.35 4.18 4.18 0 0 1 50.35 26.38 4.08 4.08 0 0 1 57.65 26.38 4.18 4.18 0 0 1 64.5 29.35 4.42 4.42 0 0 1 70.09 34.93 4.68 4.68 0 0 1 73.73 42.45 4.84 4.84 0 0 1 75 51L75 81Z"/></clipPath></defs><g clip-path="url(#arch)"><path fill="url(#dusk)" d="M30 22h48v60H30z"/>
+<path class="moon" d="M63.6 34.4a5 5 0 1 0 1.8 8 4.2 4.2 0 1 1-1.8-8Z"/>
+<path class="land" d="M30 74h5v-9l1.2-3.4 1.2 3.4v6h3.4q.6-5.4 6-7.4 5.4 2 6 7.4h11.4v-5h5.2v5H78v12H30z"/></g><path class="frame" d="M33 81 33 51A4.84 4.84 0 0 1 34.27 42.45 4.68 4.68 0 0 1 37.91 34.93 4.42 4.42 0 0 1 43.5 29.35 4.18 4.18 0 0 1 50.35 26.38 4.08 4.08 0 0 1 57.65 26.38 4.18 4.18 0 0 1 64.5 29.35 4.42 4.42 0 0 1 70.09 34.93 4.68 4.68 0 0 1 73.73 42.45 4.84 4.84 0 0 1 75 51L75 81Z"/>
+<path class="steam" d="M50.6 58.2c-2.3-2.3 2.3-3.7 0-6.2M55.4 58.2c-2.3-2.3 2.3-3.7 0-6.2"/><path class="cup" d="M44.5 61h17v6.5a8 8 0 0 1-8 8h-1a8 8 0 0 1-8-8z"/>
+<path class="handle" d="M61.5 63.5h1.2a3.3 3.3 0 0 1 0 6.6h-1.7"/><path class="cup" d="M41 77.2h24q-1 2.3-4 2.3H45q-3 0-4-2.3z"/><path class="sill" d="M31.5 80.3h45"/></svg>
+</section>
+
+<section>
+<h2>لماذا سكينة للسيارة؟</h2>
+<p class="under">شاشة واحدة هادئة بدل القوائم المزدحمة، ومصممة لمن عيناه على الطريق.</p>
+<div class="cards"><article class="card"><h3>للسائق أولًا</h3><p>أزرار كبيرة وقليلة أثناء القيادة، ولا شيء يتحرك وحده ولا يعدّ الثواني. ما يحتاج إلى قراءة ينتظر حتى تتوقف.</p></article><article class="card"><h3>الصلاة تسافر معك</h3><p>المواقيت لمكانك أنت، لا لمدينة بعيدة. والسيارة متوقفة يُرفع الأذان كاملًا بأحد 16 تسجيلًا. وأنت تقود يتوقف القرآن أو تنخفض الإذاعة، ويقول صوت إن الوقت دخل.</p></article><article class="card"><h3>خرائطك كما تحب</h3><p>اتجاهات سكينة، أو خرائط Google أو Waze. ومع أي منهما يبقى شريط صغير فوق الخريطة فيه الصلاة القادمة، وزر القرآن، والعودة إلى سكينة.</p></article><article class="card"><h3>ما يخصك يبقى عندك</h3><p>بلا حساب ولا إحصاءات. مكانك الدقيق ورحلاتك وبيانات محركك لا تغادر الجهاز.</p></article></div>
+<dl class="specs pane"><div><dt>الإصدار</dt><dd><bdi dir="ltr">0.12.0</bdi> · نسخة تجريبية · <bdi dir="ltr">33 MB</bdi></dd></div><div><dt>النظام</dt><dd>أندرويد 8 أو أحدث، ولا يحتاج إلى خدمات Google</dd></div><div><dt>الشاشات</dt><dd>عريضة، من <bdi dir="ltr">1024×600</bdi> إلى <bdi dir="ltr">2000×1200</bdi></dd></div><div><dt>الصوتيات</dt><dd>16 تسجيلًا للأذان · 13 قارئًا · 7 إذاعات قرآن</dd></div><div><dt>اللغات</dt><dd>العربية والإنجليزية</dd></div><div><dt>الخصوصية</dt><dd>مجاني · بلا إعلانات ولا حساب ولا إحصاءات</dd></div></dl>
+</section>
+
+<section class="asks">
+<h2>قبل أن تبدأ</h2>
+<div><details><summary><span>كيف أعود إلى شاشتي السابقة؟</span></summary><p>من داخل سكينة: الإعدادات، ثم «هل كل شيء جاهز؟»، ثم «الشاشة الرئيسية»، واختر شاشتك السابقة. أو احذف التطبيق، فتعود وحدها. لا يغيّر التثبيت شيئًا آخر في السيارة.</p></details><details><summary><span>هل تبقى تطبيقات الشاشة الأخرى؟</span></summary><p>نعم. تجدها كلها في «كل التطبيقات»، ومنها الراديو والهاتف وما كان في الشاشة من قبل.</p></details><details><summary><span>ماذا يحدث وقت الصلاة وأنا أقود؟</span></summary><p>يتوقف القرآن أو تنخفض الإذاعة، ويقول صوت إن وقت الصلاة دخل، ويظهر زر «ابحث عن مسجد». ويمكنك من الإعدادات أن تجعله الأذان كاملًا أو البطاقة وحدها بلا صوت.</p></details><details><summary><span>هل تحتاج إلى إنترنت؟</span></summary><p>المواقيت والقبلة والأذان والأذكار والسور التي حفظتها تعمل دونه، وكذلك الاتجاهات وحدود السرعة بعد تنزيل طرق منطقتك مرة واحدة. أما الخريطة الجديدة والطقس والإذاعات والأماكن القريبة فتحتاج إليه.</p></details><details><summary><span>هل أعتمد على اتجاهاتها؟</span></summary><p>اتبع إشارات الطريق أولًا. لا تعرف اتجاهات سكينة الزحام ولا الطرق المغلقة، وقد جُرّبت في رحلات محاكاة فقط حتى الآن. وخرائط Google أو Waze على بعد لمسة منها.</p></details><details><summary><span>كيف تصل التحديثات؟</span></summary><p>الإعدادات، ثم «المزيد»، ثم «تحديث التطبيق». لا تبحث سكينة عن شيء حتى تضغط، ولا تثبّت شيئًا إلا والسيارة متوقفة. وتبقى إعداداتك كما هي.</p></details><details><summary><span>هل أوقف Google Play Protect التثبيت؟</span></summary><p>يحذّر Google من كل مطوّر لا يعرفه، والتطبيق ليس على متجر Google Play. للمتابعة افتح التفاصيل في الرسالة، ثم اختر التثبيت على أي حال. وإن لم يكن في الرسالة إلا زر واحد لإغلاقها فراسلنا. ولا حاجة إلى إيقاف Play Protect.</p></details><details><summary><span>ماذا تعرف عني؟</span></summary><p>لا حساب ولا إحصاءات. يُطلب الطقس لأقرب مدينة، لا لمكانك. والخريطة والمساجد والوقود والبحث لا تعمل إلا بعد موافقتك، وترسل المنطقة بالتقريب، لا مكانك الدقيق. وكلمات البحث تُرسل حين تضغط «بحث». وهذه الصفحة لا تعدّ الزيارات.</p></details><details><summary><span>ماذا أحتاج لبيانات المحرك؟</span></summary><p>وصلة بلوتوث من نوع ELM327 في مقبس الفحص في السيارة، تُقرن من إعدادات أندرويد. سكينة تقرأ فقط: لا تمسح عطلًا ولا تغيّر شيئًا. ولم نجرّبها بعد مع وصلة حقيقية في سيارة.</p></details></div>
+<div class="help pane"><h3>هل تحتاج إلى مساعدة؟</h3><p>راسلنا على واتساب، وأخبرنا بنوع شاشتك والخطوة التي توقفت عندها.</p><a class="btn quiet" href="https://wa.me/GedoAM">راسلنا على واتساب</a></div>
+</section>
 </main>
+<footer>
+<p><span>سكينة للسيارة <bdi dir="ltr">0.12.0</bdi> · مجاني.</span><a href="https://sakinah-tv.github.io/Sakinah-TV/">سكينة تي في، للتلفاز</a><a href="https://ko-fi.com/gedoosman">ادعُني إلى فنجان قهوة</a></p>
+<p class="credit"><b>المصادر</b> · الخريطة: <a href="https://www.openstreetmap.org/copyright"><bdi>© OpenStreetMap contributors</bdi></a>، <a href="https://openfreemap.org"><bdi>OpenFreeMap</bdi></a>، <a href="https://openmaptiles.org"><bdi>OpenMapTiles</bdi></a> · الاتجاهات وحدود السرعة: <a href="https://brouter.de"><bdi>BRouter (MIT)</bdi></a> · البحث: <a href="https://photon.komoot.io"><bdi>Photon</bdi></a> · الطقس: <a href="https://open-meteo.com"><bdi>Open-Meteo (CC BY 4.0)</bdi></a> · التلاوات: <a href="https://mp3quran.net"><bdi>mp3quran.net</bdi></a> · الأذكار بصوت محمد جمعة: <a href="https://opendua.org"><bdi>OpenDua</bdi></a>، <a href="https://creativecommons.org/licenses/by/4.0/"><bdi>CC BY 4.0</bdi></a> · أسعار الوقود: <a href="https://www.prix-carburants.gouv.fr"><bdi>prix-carburants.gouv.fr (Licence Ouverte 2.0)</bdi></a>، <a href="https://www.mimit.gov.it"><bdi>MIMIT (IODL 2.0)</bdi></a>، <a href="https://precoscombustiveis.dgeg.gov.pt"><bdi>DGEG</bdi></a>، <a href="https://goriva.si"><bdi>goriva.si</bdi></a>، <a href="https://datos.gob.mx"><bdi>CNE/CRE (datos.gob.mx)</bdi></a></p>
+</footer>
+<script>
+(function () {
+  var all = document.querySelectorAll('[data-share]');
+  function ready(b) {
+    var label = b.textContent, part = b.getAttribute('data-share'), url = b.getAttribute('data-url') + (part ? '#' + part : '');
+    function told() { b.textContent = b.getAttribute('data-copied'); setTimeout(function () { b.textContent = label; }, 2000); }
+    b.addEventListener('click', function () {
+      if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(told, function () { window.prompt('', url); }); return; }
+      window.prompt('', url);
+    });
+  }
+  for (var i = 0; i < all.length; i++) ready(all[i]);
+})();
+</script>
 </body>
 </html>
